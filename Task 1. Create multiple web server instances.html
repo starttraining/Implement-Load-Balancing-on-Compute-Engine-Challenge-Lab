@@ -1,0 +1,46 @@
+# Set environment variables
+export REGION=""
+export ZONE=""
+export PROJECT_ID=””
+
+# Create three VM instances
+gcloud compute instances create web1 \
+--zone=$ZONE \
+--machine-type=e2-small \
+--tags=network-lb-tag \
+--image-family=debian-12 \
+--image-project=debian-cloud \
+--metadata startup-script='#!/bin/bash
+apt-get update
+apt-get install apache2 -y
+service apache2 restart
+echo "<h3>Web Server: web1</h3>" | tee /var/www/html/index.html'
+
+gcloud compute instances create web2 \
+--zone=$ZONE \
+--machine-type=e2-small \
+--tags=network-lb-tag \
+--image-family=debian-12 \
+--image-project=debian-cloud \
+--metadata startup-script='#!/bin/bash
+apt-get update
+apt-get install apache2 -y
+service apache2 restart
+echo "<h3>Web Server: web2</h3>" | tee /var/www/html/index.html'
+
+gcloud compute instances create web3 \
+--zone=$ZONE \
+--machine-type=e2-small \
+--tags=network-lb-tag \
+--image-family=debian-12 \
+--image-project=debian-cloud \
+--metadata startup-script='#!/bin/bash
+apt-get update
+apt-get install apache2 -y
+service apache2 restart
+echo "<h3>Web Server: web3</h3>" | tee /var/www/html/index.html'
+
+# Create a firewall rule to allow HTTP traffic
+gcloud compute firewall-rules create www-firewall-network-lb \
+--allow=tcp:80 \
+--target-tags=network-lb-tag
