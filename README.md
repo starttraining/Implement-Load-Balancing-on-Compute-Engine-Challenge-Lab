@@ -12,7 +12,7 @@ export ZONE=
 export PROJECT_ID=
 ```
 
-```
+
 ```
 curl -LO https://raw.githubusercontent.com/starttraining/Implement-Load-Balancing-on-Compute-Engine-Challenge-Lab/main/613025.sh
 
